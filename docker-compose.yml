@@ -6,7 +6,7 @@ services:
       - OPENAPI_OUTPUT_FILE=./shared-data/openapi.json
       - DATABASE_URL=postgresql+asyncpg://postgres:password@db:5432/mydatabase
       - TEST_DATABASE_URL=postgresql+asyncpg://postgres:password@db:5433/testdatabase
-      - MAIL_SERVER=mailhog
+      - MAIL_SERVER=mailpit
     ports:
       - "8000:8000"
     networks:
@@ -56,8 +56,8 @@ services:
       - ./nextjs-frontend:/app
       - nextjs-node-modules:/app/node_modules
       - ./local-shared-data:/app/shared-data
-  mailhog:
-    image: mailhog/mailhog
+  mailpit:
+    image: axllent/mailpit
     ports:
       - "1025:1025" # SMTP server
       - "8025:8025" # Web UI

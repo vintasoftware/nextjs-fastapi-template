@@ -65,9 +65,9 @@ To activate pre-commit hooks, run the following commands for each configuration 
 
 ### Localhost Email Server Setup
 
-To set up the email server locally, you need to start [MailHog](https://github.com/mailhog/MailHog) by running the following command:
+To set up the email server locally, you need to start [Mailpit](https://mailpit.axllent.org/) by running the following command:
    ```bash
-   make docker-up-mailhog
+   make docker-up-mailpit
    ```
 
 - **Email client**: Access the email at `http://localhost:8025`.
