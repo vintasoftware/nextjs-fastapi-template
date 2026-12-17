@@ -15,7 +15,6 @@ jobs:
       ACCESS_SECRET_KEY: ${{ secrets.ACCESS_SECRET_KEY || 'test_access_secret_key' }}
       RESET_PASSWORD_SECRET_KEY: ${{ secrets.RESET_PASSWORD_SECRET_KEY || 'test_reset_password_secret_key' }}
       VERIFICATION_SECRET_KEY: ${{ secrets.VERIFICATION_SECRET_KEY || 'test_verification_secret_key' }}
-      OPENAPI_OUTPUT_FILE: ${{ secrets.OPENAPI_OUTPUT_FILE || '../nextjs-frontend/openapi.json' }}
       CORS_ORIGINS: ${{ secrets.CORS_ORIGINS || '["*"]' }}
 
 
@@ -49,6 +48,11 @@ jobs:
       - name: Install Node dependencies
         working-directory: ./nextjs-frontend
         run: pnpm install
+
+      - name: Set up env files for OpenAPI hooks
+        run: |
+          cp -n fastapi_backend/.env.example fastapi_backend/.env || true
+          cp -n nextjs-frontend/.env.example nextjs-frontend/.env.local || true
 
       - name: Run pre-commit
         uses: pre-commit/action@v3.0.1
